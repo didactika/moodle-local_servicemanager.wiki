@@ -1,0 +1,1 @@
+Web Service Manager · [Repository](https://github.com/didactika/moodle-local_servicemanager) · [Issues](https://github.com/didactika/moodle-local_servicemanager/issues) · [Changelog](https://github.com/didactika/moodle-local_servicemanager/blob/main/CHANGELOG.md)

@@ -1,0 +1,38 @@
+# Getting started
+
+In five minutes you will have a web service with its own user, role and token.
+
+## Before you start
+
+1. In **Site administration → Server → Web services → Overview**, turn the web services on and turn on a protocol (REST is
+   the usual one). The dashboard shows the state of the services of the site, and of each protocol, next to its title, so you can
+   check it there.
+2. Your account needs the capability `local/servicemanager:manage` (an administrator has it) to create schemas, and
+   `local/servicemanager:view` to look at them.
+
+## Create the schema
+
+1. Open **Site administration → Server → Web Service Manager → Dashboard**.
+2. Press the round blue **+** (**New schema**).
+3. In **Guided form**, fill in:
+   - **Schema ID**: a short name that does not change, such as `crm.sync`.
+   - **Name** and **Version**.
+   - **Required functions**: start typing, for example `core_user`, and choose from the suggestions.
+4. Leave **Generate token automatically** on and press **Create schema**.
+
+![The guided form](https://raw.githubusercontent.com/wiki/didactika/moodle-local_servicemanager/images/create-guided.png)
+
+## Copy the token
+
+The page of the schema opens with a green box with the token. **Copy it now: it is shown once.** If you lose it, the
+[schema page](The-schema-page) has a button that makes a new one.
+
+## What was created
+
+On the schema page, **Provisioned Resources** lists the service user, the role and the external service, with a link to each.
+The role has only the capabilities that the functions you chose need. Call the service with the token:
+
+```bash
+curl "https://your.moodle/webservice/rest/server.php" \
+  -d wstoken=YOUR_TOKEN -d wsfunction=core_webservice_get_site_info -d moodlewsrestformat=json
+```
