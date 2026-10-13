@@ -16,7 +16,7 @@ In five minutes you will have a web service with its own user, role and token.
 2. Press the round blue **+** (**New schema**).
 3. In **Guided form**, fill in:
    - **Schema ID**: a short name that does not change, such as `crm.sync`.
-   - **Name** and **Version**.
+   - **Name**, and the **Version** if you want one (left empty it is 1.0.0, and the plugin raises it for you later).
    - **Required functions**: start typing, for example `core_user`, and choose from the suggestions.
 4. Leave **Generate token automatically** on and press **Create schema**.
 
@@ -25,7 +25,7 @@ In five minutes you will have a web service with its own user, role and token.
 ## Copy the token
 
 The page of the schema opens with a green box with the token. **Copy it now: it is shown once.** If you lose it, the
-[schema page](The-schema-page) has a button that makes a new one.
+[schema page](The-schema-page) has a key button that makes a new one: it asks you to confirm in a window and shows the new token right there, small, with a copy button.
 
 ## What was created
 

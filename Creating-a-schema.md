@@ -9,7 +9,7 @@ the file. Both end in the same YAML and go through the same checks.
 
 | Section | What you fill in |
 |---|---|
-| **Identity** | **Schema ID** (letters, numbers and dots, never changed afterwards), **Name** (unique), **Version**, **Maintainer** and **Description**. |
+| **Identity** | **Schema ID** (letters, numbers and dots, never changed afterwards), **Name** (unique), **Version** (optional: when empty the schema starts at 1.0.0), **Maintainer** and **Description**. |
 | **Functions** | **Required functions** block the creation if this Moodle does not have them; **Optional functions** only warn. |
 | **Access and requirements** | **Extra capabilities**, **Additional users**, **Required plugins** and whether the service may download or upload files. |
 | **Role** | Where the role can be assigned and which other roles it may assign, override, switch to and see. See [the role section](YAML-reference#role). |

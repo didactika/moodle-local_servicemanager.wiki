@@ -16,11 +16,11 @@ with the two tabs: the guided form and the YAML editor.
 The plugin brings the service user, the role, the service and its functions in line with what you wrote: what you added is
 created, and what you removed is taken away, including what the role could assign, override, switch to and see.
 
-## When the version has to go up
+## The version
 
-If you change the **definition** (the functions, the capabilities, the plugins, the file access or the role), the **version must
-be higher** than the current one, and the new version is kept in the [history](Versions-and-comparison). Changing only the name, the
-maintainer or the description does not need a new version.
+You can leave the **Version** empty. If you change the **definition** (the functions, the capabilities, the plugins, the file access or the role), the plugin saves the
+next version by itself: the highest that the schema has had, with 1 added to the last number, and the page says which one it used. If you write one that is higher, it is kept. Changing only the name, the
+maintainer or the description does not change the version. Every new version is kept in the [history](Versions-and-comparison), where the rules are in a table.
 
 ## Old links
 

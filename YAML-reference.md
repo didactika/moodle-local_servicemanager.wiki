@@ -2,6 +2,10 @@
 
 This document describes the YAML schema format used by the Web Service Manager plugin.
 
+![The documentation page of the plugin](https://raw.githubusercontent.com/wiki/didactika/moodle-local_servicemanager/images/documentation.png)
+
+The same reference is inside the plugin, in the **Documentation** menu of the dashboard.
+
 ## Schema Structure
 
 A service schema YAML file must contain the following sections:
@@ -10,7 +14,7 @@ A service schema YAML file must contain the following sections:
 meta:
   id: "example.service"           # Required: Unique identifier (letters, numbers, dots only; max 50 chars)
   name: "Example Service"         # Required: Display name (must be unique across all schemas)
-  version: "1.0.0"               # Required: Version number (must increment on definition changes)
+  version: "1.0.0"               # Optional: Version number (1.0.0 when omitted; raised by the plugin when it is not higher on a change)
   maintainer: "Your Name"         # Optional: Maintainer info
   description: "Description"      # Optional: Service description
 
@@ -65,7 +69,7 @@ role:                             # Optional section: what the role of the schem
 |-------|:--------:|-------------|
 | `id` | ✅ | Unique identifier. Only letters, numbers, and dots (.) allowed. Max 50 characters. Example: `myapp.users` |
 | `name` | ✅ | Human-readable name for the service. Must be unique across all schemas. |
-| `version` | ✅ | Version string (semantic versioning recommended). Must be incremented when the definition (functions or capabilities) changes. Metadata-only edits (name, maintainer, description) do not require a version bump. |
+| `version` | | Version string (semantic versioning recommended). Optional: a new schema without it starts at `1.0.0`. When the definition changes and the version is missing, already used or lower than one the schema has had, the plugin saves the highest one plus 1 in the last number. Metadata-only edits (name, maintainer, description) keep the version. |
 | `maintainer` | ❌ | Person or team responsible for the schema. |
 | `description` | ❌ | Brief description of the service's purpose. |
 
@@ -165,7 +169,7 @@ The `{domain}` in the email is the site's domain with any leading subdomain stri
 | Schema name uniqueness | Each schema name must be unique (drives role and service names which have DB unique constraints) |
 | Critical functions | If a critical function is missing from the Moodle installation, the schema cannot be created |
 | Non-critical functions | Missing non-critical functions generate a warning but do not block creation |
-| Version increment | If the definition (functions, capabilities or role) changes, the version number must be incremented |
+| Version increment | If the definition (functions, capabilities or role) changes, the plugin raises the version itself when it is not higher than the ones the schema has had |
 | Role section | Only `context_levels`, `permissions`, `allow_assign`, `allow_override`, `allow_switch` and `allow_view` are known; each must be a list of names |
 | Roles | Every role named in the section must exist (error) |
 | Capabilities in `permissions` | One that this Moodle does not know is a warning |

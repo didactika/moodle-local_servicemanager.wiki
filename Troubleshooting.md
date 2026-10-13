@@ -25,9 +25,10 @@ The ID and the name of a schema are unique. When you edit a schema, its own ID a
 
 The ID of a schema cannot change. Create a new schema with the new ID and delete the old one.
 
-## "The version must be higher"
+## The version is not the one I wrote
 
-You changed the definition (functions, capabilities, plugins, file access or role). Raise the version in the form or in the YAML.
+When you change the definition of a schema and the version is empty, already used, or lower than one that the schema has had, the plugin saves the next one (the last number plus 1) and says so in a message
+at the top of the page. This is not an error: write a higher version yourself if you want a particular one. See [Versions and comparison](Versions-and-comparison#where-a-version-number-comes-from).
 
 ## The token does not work
 
